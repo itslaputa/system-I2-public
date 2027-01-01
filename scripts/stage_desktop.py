@@ -1,8 +1,10 @@
 """Validate the native build and only stage selected release packages."""
+import io
 import json
 import shutil
 import subprocess
 import sys
+import tarfile
 import zipfile
 from pathlib import Path
 
@@ -34,12 +36,18 @@ def main():
         (installer,) = root.glob("nsis/*.exe")
         shutil.copyfile(installer, output / f"{prefix}-setup.exe")
     elif system == "Linux":
-        for ext, tool, flag in [("deb", "dpkg-deb", "-c"), ("rpm", "rpm", "-qlp")]:
+        for ext in ("deb", "rpm"):
             (package,) = root.glob(f"{ext}/*.{ext}")
-            listing = subprocess.check_output([tool, flag, package], text=True)
-            print(listing)
-            binaries = [line.split()[-1].split("/")[-1] for line in listing.splitlines()
-                        if "/usr/bin/" in line and not line.endswith("/")]
+            if ext == "deb":
+                data = subprocess.check_output(["dpkg-deb", "--fsys-tarfile", package])
+                with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+                    names = archive.getnames()
+            else:
+                names = subprocess.check_output(["rpm", "-qlp", package], text=True).splitlines()
+            # DEB can store usr/bin, ./usr/bin or /usr/bin. RPM lists absolute paths.
+            paths = [Path("/") / name for name in names]
+            binaries = [path.name for path in paths if path.parent == Path("/usr/bin")]
+            print(f"{ext}: {len(paths)} entries, binaries: {binaries}")
             if binaries != ["system-i2"]:
                 raise SystemExit(f"Unexpected package contents: {binaries}")
             shutil.copyfile(package, output / f"{prefix}.{ext}")
