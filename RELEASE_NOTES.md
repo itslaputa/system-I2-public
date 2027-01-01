@@ -1,12 +1,19 @@
-# System-I2 1.7.1 · Публичная бета для macOS
+# System-I2 1.7.2 · Публичная бета для Windows, macOS и Linux
 
-Скачайте **System-I2-1.7.1-macOS-arm64.zip** для Mac с Apple Silicon. Распакуйте приложение, перенесите в «Программы» и откройте **System-I2 Public**. Для первого запуска создайте пустой журнал или восстановите собственную копию. Дистрибутив не содержит журнала или профиля разработчика.
+Выберите **x64** для процессоров Intel или AMD и **arm64** для Apple Silicon или Snapdragon.
 
-## Изменения в 1.7.1
+| Система | x64 | ARM64 |
+| --- | --- | --- |
+| Windows | [Установщик EXE](https://github.com/itslaputa/system-I2-public/releases/download/v1.7.2/System-I2-1.7.2-Windows-x64-setup.exe) | [Установщик EXE](https://github.com/itslaputa/system-I2-public/releases/download/v1.7.2/System-I2-1.7.2-Windows-arm64-setup.exe) |
+| macOS | [ZIP для Intel](https://github.com/itslaputa/system-I2-public/releases/download/v1.7.2/System-I2-1.7.2-macOS-x64.zip) | [ZIP для Apple Silicon](https://github.com/itslaputa/system-I2-public/releases/download/v1.7.2/System-I2-1.7.2-macOS-arm64.zip) |
+| Linux, Debian и Ubuntu | [DEB](https://github.com/itslaputa/system-I2-public/releases/download/v1.7.2/System-I2-1.7.2-Linux-x64.deb) | [DEB](https://github.com/itslaputa/system-I2-public/releases/download/v1.7.2/System-I2-1.7.2-Linux-arm64.deb) |
+| Linux, Fedora | [RPM](https://github.com/itslaputa/system-I2-public/releases/download/v1.7.2/System-I2-1.7.2-Linux-x64.rpm) | [RPM](https://github.com/itslaputa/system-I2-public/releases/download/v1.7.2/System-I2-1.7.2-Linux-arm64.rpm) |
 
-- Журнал заполняет доступную высоту окна. При уменьшении окна можно прокрутить список до последней записи.
-- Высота графиков подстраивается под окно.
-- В новом журнале нет предзаполненных карточек людей, проектов, целей и записей.
+[Установка через ИИ-агента](https://github.com/itslaputa/system-I2-public/blob/v1.7.2/docs/INSTALL_AGENT.md) · [Манифест для агентов](https://github.com/itslaputa/system-I2-public/releases/download/v1.7.2/agent-install.json)
+
+## Первый запуск
+
+Нажмите **Создать в папке приложения** для пустого журнала или выберите ZIP резервной копии. Для перехода на другой компьютер создайте архив в **Настройки → Копии**. После переноса обновите параметры MCP в клиенте. Путь к исполняемому файлу зависит от системы.
 
 ## Что входит
 
@@ -20,4 +27,4 @@
 
 Хранилище публичной версии отделено от прежних профилей. Для переноса используйте резервную копию. Если подключить прежнюю папку напрямую, её схема может обновиться. Архив содержит всю выбранную папку. Храните его отдельно от публичных файлов.
 
-Сборка не подписана Developer ID и не нотариализована. macOS может ограничить запуск. Проверка на чистом Mac и сборка для Intel в этот выпуск не входят.
+Выпуск без сертификатов издателя Windows и Apple и без нотариализации. При первом запуске возможны предупреждения или блокировка. В Linux требуется WebKitGTK 4.1. Контрольные суммы файлов приведены в `SHA256SUMS`.

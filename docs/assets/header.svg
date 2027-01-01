@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="254" viewBox="0 0 1160 254" role="img" aria-labelledby="title description">
+  <title id="title">System-I2</title>
+  <desc id="description">Локальный журнал времени. Цветные столбцы показывают распределение времени по дням недели.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#11111f"/>
+      <stop offset="1" stop-color="#1b1b38"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#baafff"/>
+      <stop offset=".95" stop-color="#8072fe"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1158" height="252" rx="26" fill="url(#bg)" stroke="#37365b"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <g transform="translate(59 77)" fill="none" stroke-linecap="round">
+      <circle cx="50" cy="50" r="44" stroke="#363557" stroke-width="10"/>
+      <path d="M50 6a44 44 0 1 1-41 60" stroke="url(#ink)" stroke-width="10"/>
+      <path d="M50 26v24l18 11" stroke="#faf9ff" stroke-width="7"/>
+      <circle cx="13" cy="26" r="5" fill="#55dfbf"/>
+    </g>
+    <text x="192" y="135" fill="#f6f5ff" font-size="78" font-weight="700" letter-spacing="-3">System-<tspan fill="#afa5ff">I2</tspan></text>
+    <text x="197" y="178" fill="#cdcbe9" font-size="25">Локальный журнал времени</text>
+    <g transform="translate(665 39)" stroke-width="1">
+      <path d="M0 10h440M0 56h440M0 102h440" stroke="#46456b" stroke-dasharray="3 6"/>
+      <path d="M0 148h440" stroke="#52517c"/>
+      <g fill="#8980fa">
+        <rect x="13" y="79" width="35" height="66" rx="6"/>
+        <rect x="76" y="96" width="35" height="49" rx="6"/>
+        <rect x="139" y="62" width="35" height="83" rx="6"/>
+        <rect x="202" y="90" width="35" height="55" rx="6"/>
+        <rect x="265" y="49" width="35" height="96" rx="6"/>
+        <rect x="328" y="109" width="35" height="36" rx="6"/>
+        <rect x="391" y="121" width="35" height="24" rx="6"/>
+      </g>
+      <g fill="#5edbc2">
+        <rect x="13" y="46" width="35" height="28" rx="6"/>
+        <rect x="76" y="73" width="35" height="18" rx="6"/>
+        <rect x="139" y="24" width="35" height="33" rx="6"/>
+        <rect x="202" y="45" width="35" height="40" rx="6"/>
+        <rect x="265" y="14" width="35" height="30" rx="6"/>
+        <rect x="328" y="86" width="35" height="18" rx="6"/>
+        <rect x="391" y="73" width="35" height="43" rx="6"/>
+      </g>
+      <g fill="#bab8db" font-size="16" text-anchor="middle">
+        <text x="30" y="176">Пн</text><text x="93" y="176">Вт</text>
+        <text x="156" y="176">Ср</text><text x="219" y="176">Чт</text>
+        <text x="282" y="176">Пт</text><text x="345" y="176">Сб</text>
+        <text x="408" y="176">Вс</text>
+      </g>
+    </g>
+  </g>
+</svg>
