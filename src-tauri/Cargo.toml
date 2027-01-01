@@ -1,6 +1,6 @@
 [package]
 name = "system-i2"
-version = "1.7.0"
+version = "1.7.1"
 description = "System-I2 local time journal"
 license = "MIT"
 edition = "2021"

@@ -4,7 +4,7 @@
 
 ## Установка на Mac с Apple Silicon
 
-1. В разделе **Releases** скачайте `System-I2-1.7.0-macOS-arm64.zip` и распакуйте архив.
+1. В разделе [Releases](https://github.com/itslaputa/system-I2-public/releases/latest) скачайте [System-I2-1.7.1-macOS-arm64.zip](https://github.com/itslaputa/system-I2-public/releases/download/v1.7.1/System-I2-1.7.1-macOS-arm64.zip) и распакуйте архив.
 2. Переместите **System-I2 Public.app** в папку «Программы». Эта бета не подписана сертификатом Developer ID и не прошла нотариализацию Apple. macOS может заблокировать первый запуск.
 3. Откройте приложение. Для пустого журнала нажмите **Создать в папке приложения**. Для переноса используйте ZIP своей резервной копии на экране первого запуска. Если выбираете старую папку напрямую, учтите, что приложение обновляет её базу на месте.
 
