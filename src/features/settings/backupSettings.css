@@ -1,0 +1,11 @@
+.backup-settings, .backup-confirm { display: grid; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+.backup-settings :is(p,h2) { margin: 0; }
+.backup-settings h2 { font-size: 19px; }
+.backup-settings p, .backup-settings code { color: var(--shell-text-muted); line-height: 1.5; font-size: 14px; }
+.backup-settings p:empty { display: none; }
+.backup-settings code { font-size: 12px; user-select: text; }
+.backup-actions, .backup-item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.backup-item { justify-content: space-between; border-top: 1px solid var(--shell-border-mid); padding-top: 12px; }
+.backup-item > div { flex: 1 1 260px; min-width: 0; }
+.backup-confirm { padding: 14px; border: 1px solid var(--shell-border-mid); border-radius: var(--shell-radius-sm); }
+.backup-settings .record-edit-button { padding: 8px 12px; background: var(--shell-surface-muted); color: var(--shell-text); border: 1px solid var(--shell-border-mid); border-radius: var(--shell-radius-sm); }

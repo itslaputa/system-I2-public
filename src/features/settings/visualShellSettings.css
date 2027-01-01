@@ -1,0 +1,281 @@
+.visual-shell-settings {
+  display: grid;
+  gap: 18px;
+}
+
+.visual-shell-settings-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.visual-shell-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visual-shell-theme-card {
+  min-width: 0;
+  min-height: 136px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  text-align: left;
+  border: 1px solid var(--surface-border-soft);
+  border-radius: var(--shell-radius-lg);
+  background: var(--shell-surface-soft);
+  color: inherit;
+  box-shadow: var(--surface-highlight), var(--surface-shadow-soft);
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.visual-shell-custom-panel {
+  display: grid;
+  gap: 12px;
+  padding-block: 2px 16px;
+  border-bottom: 1px solid var(--shell-border-soft);
+}
+
+.visual-shell-custom-copy {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.visual-shell-custom-copy h3,
+.visual-shell-custom-copy p,
+.visual-shell-custom-empty,
+.visual-shell-custom-error,
+.visual-shell-settings-status {
+  margin: 0;
+}
+
+.visual-shell-custom-copy h3 {
+  font-size: 1rem;
+}
+
+.visual-shell-custom-copy p,
+.visual-shell-custom-empty {
+  margin-top: 4px;
+  max-width: 68ch;
+  color: var(--shell-text-muted);
+  line-height: 1.45;
+}
+
+.visual-shell-custom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 10px;
+}
+
+.visual-shell-custom-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.visual-shell-custom-summary span,
+.visual-shell-theme-badge {
+  padding: 0.28rem 0.52rem;
+  border: 1px solid var(--shell-border-soft);
+  border-radius: var(--shell-radius-pill);
+  background: var(--shell-surface-muted);
+  color: var(--shell-text-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.visual-shell-custom-error {
+  color: var(--shell-danger);
+  font-weight: 700;
+}
+
+.visual-shell-custom-error-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.visual-shell-custom-error-list li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--shell-danger);
+  border-radius: var(--shell-radius-md);
+  background: var(--shell-surface-muted);
+}
+
+.visual-shell-custom-error-list strong,
+.visual-shell-custom-error-list span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.visual-shell-custom-error-list span {
+  color: var(--shell-text-muted);
+}
+
+.visual-shell-theme-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--surface-border-mid);
+}
+
+.visual-shell-theme-card.is-active {
+  border-color: var(--surface-border-strong);
+  box-shadow: var(--surface-highlight), var(--surface-shadow-strong);
+}
+
+.visual-shell-theme-swatch {
+  grid-column: 1 / -1;
+  min-height: 54px;
+  border-radius: var(--shell-radius-md);
+  border: 1px solid var(--surface-border-soft);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(15, 123, 108, 0.22), transparent 34%),
+    linear-gradient(135deg, rgba(243, 247, 244, 0.96), rgba(230, 238, 234, 0.88));
+}
+
+.visual-shell-theme-swatch[data-shell="obsidian"] {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(126, 228, 210, 0.24), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(143, 184, 255, 0.16), transparent 34%),
+    linear-gradient(180deg, #071011 0%, #0b1516 100%);
+}
+
+.visual-shell-theme-swatch[data-shell="media-sample"] {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent 18%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(126, 228, 210, 0.16) 0 8px,
+      rgba(143, 184, 255, 0.12) 8px 16px
+    ),
+    linear-gradient(180deg, #050709 0%, #10171a 100%);
+}
+
+.visual-shell-theme-swatch[data-shell="pixel-pastel"] {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.8), transparent 18%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(94, 65, 109, 0.16) 0 2px,
+      transparent 2px 10px
+    ),
+    linear-gradient(135deg, #fff9fd 0%, #f7e9f4 48%, #d6f4f8 100%);
+}
+
+.visual-shell-theme-swatch[data-shell="pixel-dark"] {
+  background:
+    linear-gradient(135deg, rgba(248, 237, 248, 0.14), transparent 18%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(101, 210, 223, 0.18) 0 2px,
+      transparent 2px 10px
+    ),
+    linear-gradient(135deg, #151321 0%, #211c31 48%, #4b315f 100%);
+}
+
+.visual-shell-theme-swatch.is-custom {
+  border-color: var(--visual-shell-swatch-border, var(--surface-border-soft));
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 18%),
+    linear-gradient(
+      135deg,
+      var(--visual-shell-swatch-page, #f3f7f4) 0%,
+      var(--visual-shell-swatch-surface, #ffffff) 46%,
+      var(--visual-shell-swatch-accent, #0f7b6c) 47% 72%,
+      var(--visual-shell-swatch-accent-strong, #195a83) 73% 100%
+    );
+}
+
+.visual-shell-theme-main {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.visual-shell-theme-title-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.visual-shell-theme-main strong,
+.visual-shell-theme-main small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.visual-shell-theme-main strong {
+  color: inherit;
+}
+
+.visual-shell-theme-title-row strong {
+  flex: 1 1 auto;
+}
+
+.visual-shell-theme-main small,
+.visual-shell-settings-status {
+  color: var(--shell-text-muted);
+}
+
+.visual-shell-theme-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+}
+
+.visual-shell-theme-badge {
+  flex: 0 0 auto;
+  padding-block: 0.18rem;
+  color: var(--shell-accent);
+}
+
+.visual-shell-theme-state {
+  padding: 0.36rem 0.58rem;
+  border-radius: var(--shell-radius-pill);
+  background: rgba(15, 123, 108, 0.1);
+  color: var(--shell-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.visual-shell-theme-card.is-active .visual-shell-theme-state {
+  background: linear-gradient(135deg, var(--shell-accent), var(--shell-accent-strong));
+  color: var(--shell-text-inverted);
+}
+
+.visual-shell-settings-status {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .visual-shell-theme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .visual-shell-custom-copy {
+    display: grid;
+  }
+
+  .visual-shell-custom-actions {
+    justify-content: stretch;
+  }
+
+  .visual-shell-custom-actions .field-inline-button {
+    flex: 1 1 100%;
+  }
+}

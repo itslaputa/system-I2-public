@@ -1,0 +1,510 @@
+.app-shell { background: var(--shell-page-background); }
+
+.app-shell .app-header {
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 26px;
+  min-height: 52px;
+  padding: 0 clamp(12px, 3.2vw, 28px);
+  border-bottom: 1px solid var(--shell-border-soft);
+  background: var(--shell-page-background);
+}
+
+.app-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.app-mark {
+  width: 26px;
+  height: 26px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--shell-border-mid);
+  border-radius: var(--shell-radius-sm);
+  background: var(--shell-surface-muted);
+  color: var(--shell-accent-strong);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+.app-header .header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(8px, 2vw, 18px);
+  min-height: 0;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.app-header .nav-button {
+  min-height: 51px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--shell-text-muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.app-header .nav-button:hover,
+.app-header .nav-button.is-active {
+  transform: none;
+  color: var(--shell-text);
+  background: transparent;
+  box-shadow: none;
+}
+
+.app-header .nav-button.is-active { border-bottom-color: var(--shell-accent-strong); }
+
+.app-shell .app-main {
+  padding: 16px clamp(12px, 3.2vw, 28px) 24px;
+  scrollbar-width: thin;
+}
+
+.app-shell :is(.panel, .analytics-hero, .task-manager-mode-strip),
+.setup-shell .panel {
+  border: 1px solid var(--shell-border-soft);
+  background: var(--shell-surface);
+  box-shadow: none;
+}
+
+.app-shell :is(.input-field, .task-category-trigger, .task-project-trigger, .task-people-picker-trigger, .task-interaction-picker-trigger) {
+  min-height: 38px;
+  min-width: 0;
+  border-color: var(--shell-border-mid);
+  border-radius: var(--shell-radius-sm);
+  background: var(--shell-surface-soft);
+  color: var(--shell-text);
+  box-shadow: none;
+}
+
+/* WebKit otherwise draws its glossy macOS control over our field surface. */
+.app-shell select.input-field {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 8px 36px 8px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23a8aec2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-shell select.input-field option {
+  background: var(--shell-surface);
+  color: var(--shell-text);
+}
+
+.app-shell :is(.task-category-panel, .task-project-panel, .task-people-picker-panel, .task-interaction-picker-panel) {
+  z-index: 8;
+  color: var(--shell-text);
+  background: var(--shell-surface);
+  border-color: var(--shell-border-strong);
+  max-height: min(52dvh, 310px);
+  overflow: auto;
+}
+
+.app-shell :is(.task-category-option, .task-project-option, .task-people-picker-option, .task-interaction-picker-option) {
+  background: var(--shell-surface-soft);
+  color: var(--shell-text);
+  border-color: var(--shell-border-mid);
+}
+
+.app-shell :is(.task-category-option, .task-project-option, .task-people-picker-option, .task-interaction-picker-option).is-selected {
+  border-color: var(--shell-accent-strong);
+}
+
+.app-shell :is(.task-category-trigger-meta, .task-project-trigger-meta, .task-people-picker-trigger-meta,
+  .task-category-trigger-label.is-placeholder, .task-project-trigger-label.is-placeholder,
+  .task-people-picker-trigger-label.is-placeholder) {
+  color: var(--shell-text-muted);
+}
+
+.app-shell .task-manager-mode-strip {
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.app-shell .task-manager-mode-button {
+  min-height: 34px;
+  padding: 5px 10px;
+  color: var(--shell-text-muted);
+  border-radius: 6px;
+}
+
+.app-shell .task-manager-mode-button.is-active {
+  background: var(--shell-surface-muted);
+  border-color: var(--shell-border-mid);
+  color: var(--shell-text);
+  box-shadow: none;
+}
+
+.app-shell .action-button,
+.setup-shell .action-button {
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--shell-radius-sm);
+  background: var(--shell-accent);
+  color: var(--shell-text-inverted);
+  box-shadow: none;
+  font-weight: 650;
+}
+
+.app-shell .action-button:hover:not(:disabled),
+.setup-shell .action-button:hover:not(:disabled) {
+  transform: none;
+  background: #5262eb;
+  box-shadow: none;
+}
+
+.app-shell :is(input, textarea, select, button):focus-visible,
+.setup-shell :is(input, textarea, select, button):focus-visible {
+  outline: 2px solid var(--shell-focus);
+  outline-offset: 2px;
+}
+
+.journal-page {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 880px);
+  margin: 0 auto;
+}
+
+.journal-projects { display: grid; gap: 12px; }
+
+.journal-page-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.journal-page-head h1 {
+  margin: 0;
+  font-size: clamp(28px, 4.4vw, 42px);
+  font-weight: 720;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+
+.journal-date { width: 156px; }
+.journal-date input { width: 100%; }
+.app-shell .journal-entry-form .input-field,
+.app-shell .journal-date .input-field {
+  padding: 5px 10px;
+}
+
+.journal-composer {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--shell-border-soft);
+  border-radius: var(--shell-radius-md);
+  background: var(--shell-surface);
+}
+
+.journal-composer h2, .journal-day h2 { margin: 0; font-size: 16px; }
+.journal-entry-form { display: grid; gap: 11px; margin-top: 11px; }
+
+.journal-category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 185px), 1fr));
+  align-items: start;
+  gap: 11px;
+}
+
+.journal-entry-grid {
+  display: grid;
+  grid-template-columns: minmax(130px, .7fr) minmax(0, 2fr) auto;
+  align-items: end;
+  gap: 11px;
+}
+
+.journal-entry-form .field,
+.journal-page-head .field { min-width: 0; gap: 5px; color: var(--shell-text-muted); }
+.journal-entry-form .field > span, .journal-date > span { font-size: 12px; }
+.journal-entry-form .field small { font-size: 11px; font-weight: 400; }
+.journal-save { white-space: nowrap; }
+
+.journal-completion {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--shell-text-muted);
+  font-size: 12px;
+}
+
+.journal-duration-error { margin: 0; color: var(--shell-danger); }
+.journal-feedback {
+  margin: 0;
+  padding: 8px 11px;
+  border-left: 2px solid var(--shell-success);
+  background: var(--shell-surface);
+  color: var(--shell-success);
+}
+.journal-feedback.is-error { border-left-color: var(--shell-danger); color: var(--shell-danger); }
+.journal-dependent-field, .journal-feedback { animation: journal-appear 150ms ease-out both; }
+@keyframes journal-appear {
+  from { opacity: .3; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.journal-day { min-width: 0; }
+.journal-day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-block: 0 8px;
+  border-bottom: 1px solid var(--shell-border-soft);
+}
+.journal-day-head p { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.journal-day-head span, .journal-day-head small { color: var(--shell-text-muted); }
+.journal-day-head p strong { margin-left: 5px; }
+.journal-empty { margin: 10px 0 0; color: var(--shell-text-muted); }
+.journal-records { list-style: none; margin: 0; padding: 0; }
+.journal-records > li { border-bottom: 1px solid var(--shell-border-soft); }
+.journal-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 6px 0;
+}
+.journal-record-copy { display: grid; overflow-wrap: anywhere; }
+.journal-record-copy small { color: var(--shell-text-muted); }
+.journal-record-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 650px) {
+  .app-shell .app-header { gap: 0 14px; }
+  .journal-entry-grid { grid-template-columns: minmax(120px, .7fr) minmax(0, 1.5fr) auto; gap: 8px; }
+}
+
+@media (max-width: 470px) {
+  .app-wordmark { padding-block: 8px; }
+  .app-header .header-nav { flex-basis: 100%; justify-content: space-between; }
+  .app-header .nav-button { min-height: 37px; }
+  .journal-page-head h1 { font-size: 26px; }
+  .journal-entry-grid { grid-template-columns: 1fr; }
+  .journal-record { grid-template-columns: minmax(0, 1fr) auto; }
+  .journal-record .record-edit-button { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *, .setup-shell * { animation: none !important; transition: none !important; }
+}
+
+/* Main workspaces share the journal's surfaces and compact controls. */
+.app-shell .app-main > :is(.analytics-stack, .content-page, .journal-page) {
+  max-width: var(--shell-width);
+  margin-inline: auto;
+}
+
+.app-shell :is(h1, h2, h3) {
+  letter-spacing: -.025em;
+}
+
+.app-shell :is(.panel, .project-category-system-card, .analytics-project-summary,
+  .analytics-person-card, .storage-task-row, .settings-category-editor-row,
+  .settings-category-log-line, .settings-category-editor-readonly, .analytics-day-detail) {
+  border-color: var(--shell-border-soft);
+  border-radius: var(--shell-radius-md);
+  box-shadow: none;
+  background: var(--shell-surface);
+}
+
+.app-shell :is(.settings-category-editor-row, .settings-category-log-line, .storage-task-row) {
+  background: var(--shell-surface-dark);
+}
+
+.app-shell .settings-category-editor-row {
+  align-items: center;
+  padding: 4px 8px;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  transform: none;
+}
+
+.app-shell .settings-category-editor-row-toggle {
+  width: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: var(--shell-radius-sm);
+}
+
+.app-shell .settings-category-editor-row.is-selected {
+  border-color: var(--shell-focus);
+  background: var(--shell-surface-muted);
+}
+
+.app-shell :is(.settings-category-editor-input, .settings-category-editor-readonly,
+  .task-project-kind-input, .task-project-custom-input) {
+  border-color: var(--shell-border-mid);
+  background: var(--shell-surface-soft);
+  color: var(--shell-text);
+  box-shadow: none;
+}
+
+.app-shell :is(.settings-category-editor-button, .settings-category-log-button,
+  .analytics-order-button, .analytics-refresh-button, .record-edit-button,
+  .record-delete-button, .record-reopen-button, .field-inline-button) {
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: var(--shell-radius-sm);
+  box-shadow: none;
+}
+
+.app-shell :is(.settings-category-editor-button, .settings-category-log-button,
+  .analytics-order-button, .analytics-refresh-button, .record-edit-button,
+  .record-reopen-button, .field-inline-button):not(.is-primary):not(.is-danger) {
+  border-color: var(--shell-border-mid);
+  background: var(--shell-surface-soft);
+  color: var(--shell-text);
+}
+
+.app-shell :is(.settings-category-editor-button, .settings-category-log-button).is-primary {
+  background: var(--shell-accent);
+  color: var(--shell-text-inverted);
+}
+
+.app-shell .task-manager-mode-strip {
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.app-shell .settings-mode-strip .task-manager-mode-button { flex: 0 0 auto; }
+.app-shell .task-manager-mode-button.is-active {
+  background: var(--shell-surface-muted);
+  color: var(--shell-accent-strong);
+}
+
+.app-shell .app-header .nav-button,
+.app-shell .task-manager-mode-button {
+  width: auto;
+}
+
+.app-shell .journal-save { justify-self: end; }
+
+.app-shell .analytics-stack > .analytics-hero-panel {
+  border: 0;
+  border-bottom: 1px solid var(--shell-border-soft);
+  border-radius: 0;
+  background: transparent;
+}
+
+.app-shell .analytics-stack :is(.analytics-preset-grid, .analytics-date-grid) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app-shell .analytics-date-grid .analytics-date-field {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 470px) {
+  .app-shell .journal-save { justify-self: start; }
+}
+
+.app-shell .analytics-preset-grid .analytics-previous-preset {
+  min-height: 34px;
+  max-width: 100%;
+  padding: 4px 24px 4px 8px;
+  font-size: .9rem;
+}
+
+.app-shell .analytics-stack > .analytics-hero-panel { gap: 10px; }
+.app-shell .analytics-overview .analytics-chart-frame { height: 192px; }
+
+.app-shell .task-project-catalog-panel .panel-copy {
+  flex-direction: row;
+  align-items: center;
+}
+
+.task-project-create summary {
+  width: fit-content;
+  cursor: pointer;
+  padding: 6px 10px;
+  border: 1px solid var(--shell-border-mid);
+  border-radius: var(--shell-radius-sm);
+  color: var(--shell-accent-strong);
+  font-weight: 650;
+}
+
+.task-project-create[open] > .task-project-composer { margin-top: 8px; }
+
+.task-project-composer fieldset,
+.task-project-detail-panel fieldset {
+  min-width: 0;
+  border: 1px solid var(--shell-border-mid);
+  border-radius: var(--shell-radius-sm);
+}
+
+.app-shell input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--shell-border-strong);
+  border-radius: 3px;
+  background: var(--shell-surface-soft);
+  cursor: pointer;
+}
+
+.app-shell input[type="checkbox"]:checked {
+  border-color: var(--shell-accent);
+  background: var(--shell-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 7 2.5 2.5L11 4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+.app-shell input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
+
+.app-shell .task-project-kind-grid label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--shell-border-soft);
+  border-radius: var(--shell-radius-sm);
+  background: var(--shell-surface-soft);
+  cursor: pointer;
+}
+
+.app-shell .task-project-kind-grid label:has(input:checked) {
+  border-color: var(--shell-accent);
+}
+
+.app-shell .settings-page > h1 {
+  margin: 0;
+  font-size: clamp(28px, 4.4vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}

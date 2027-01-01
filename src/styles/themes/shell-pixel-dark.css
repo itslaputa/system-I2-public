@@ -1,0 +1,600 @@
+:root[data-visual-shell="pixel-dark"] {
+  color-scheme: dark;
+  color: #f8edf8;
+  background: var(--shell-page-background);
+  --shell-text: #f8edf8;
+  --shell-text-muted: #bba9c5;
+  --shell-text-soft: #cdbed5;
+  --shell-text-inverted: #151321;
+  --shell-accent: #f078b8;
+  --shell-accent-strong: #65d2df;
+  --shell-focus: #65d2df;
+  --shell-success: #65c58a;
+  --shell-danger: #e46388;
+  --shell-warm: #e0a64a;
+  --shell-page-background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(101, 210, 223, 0.035) 0 2px,
+      transparent 2px 14px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(240, 120, 184, 0.045) 0 2px,
+      transparent 2px 16px
+    ),
+    linear-gradient(180deg, #151321 0%, #191624 50%, #211c31 100%);
+  --shell-surface: #211c31;
+  --shell-surface-soft: #2d2640;
+  --shell-surface-muted: #191624;
+  --shell-surface-dark: #0b0911;
+  --shell-border-soft: #4b315f;
+  --shell-border-mid: #76558b;
+  --shell-border-strong: #9d7eb0;
+  --shell-highlight: inset 1px 1px 0 rgba(248, 237, 248, 0.16);
+  --shell-shadow-soft: 3px 3px 0 #0b0911;
+  --shell-shadow-strong: 4px 4px 0 #0b0911;
+  --shell-chart-label: #bba9c5;
+  --shell-chart-label-strong: #f8edf8;
+  --shell-chart-grid: rgba(157, 126, 176, 0.28);
+  --shell-chart-primary: #65d2df;
+  --shell-chart-primary-fill: rgba(101, 210, 223, 0.2);
+  --shell-chart-trend-fill: rgba(240, 120, 184, 0.24);
+  --shell-chart-primary-bar: rgba(240, 120, 184, 0.68);
+  --shell-chart-current-point: #f8edf8;
+  --shell-chart-current-point-border: #f078b8;
+  --shell-radius-xs: 2px;
+  --shell-radius-sm: 3px;
+  --shell-radius-md: 4px;
+  --shell-radius-lg: 4px;
+  --shell-radius-xl: 4px;
+  --shell-radius-nav: 4px;
+}
+
+:root[data-visual-shell="pixel-dark"] body,
+:root[data-visual-shell="pixel-dark"] #root {
+  color: var(--shell-text);
+  background: transparent;
+}
+
+:root[data-visual-shell="pixel-dark"] .header-nav,
+:root[data-visual-shell="pixel-dark"] .panel,
+:root[data-visual-shell="pixel-dark"] .setup-status-card,
+:root[data-visual-shell="pixel-dark"] .setup-detail-block,
+:root[data-visual-shell="pixel-dark"] .task-project-composer,
+:root[data-visual-shell="pixel-dark"] .task-project-filter-stack,
+:root[data-visual-shell="pixel-dark"] .task-project-note-editor,
+:root[data-visual-shell="pixel-dark"] .visual-shell-theme-card,
+:root[data-visual-shell="pixel-dark"] .project-category-system-card,
+:root[data-visual-shell="pixel-dark"] .analytics-total-card,
+:root[data-visual-shell="pixel-dark"] .analytics-category-node,
+:root[data-visual-shell="pixel-dark"] .analytics-chart-frame,
+:root[data-visual-shell="pixel-dark"] .analytics-project-summary,
+:root[data-visual-shell="pixel-dark"] .analytics-record-row,
+:root[data-visual-shell="pixel-dark"] .storage-task-row,
+:root[data-visual-shell="pixel-dark"] .task-latest-row {
+  border: 2px solid var(--shell-border-strong);
+  border-radius: var(--shell-radius-xl);
+  background:
+    linear-gradient(180deg, rgba(157, 126, 176, 0.18), transparent 28px),
+    var(--shell-surface);
+  box-shadow: var(--shell-highlight), var(--shell-shadow-strong);
+  backdrop-filter: none;
+}
+
+:root[data-visual-shell="pixel-dark"] .panel-copy,
+:root[data-visual-shell="pixel-dark"] .analytics-block-header {
+  margin: calc(clamp(18px, 2vw, 24px) * -1) calc(clamp(18px, 2vw, 24px) * -1) 0;
+  padding: 12px clamp(18px, 2vw, 24px);
+  border-bottom: 2px solid var(--shell-border-strong);
+  background:
+    linear-gradient(90deg, rgba(240, 120, 184, 0.54), rgba(101, 210, 223, 0.32)),
+    #4b315f;
+}
+
+:root[data-visual-shell="pixel-dark"] .header-nav {
+  padding: 10px;
+  background:
+    linear-gradient(180deg, rgba(248, 237, 248, 0.16) 0 3px, transparent 3px),
+    #191624;
+}
+
+:root[data-visual-shell="pixel-dark"] .nav-button,
+:root[data-visual-shell="pixel-dark"] .task-manager-mode-button,
+:root[data-visual-shell="pixel-dark"] .settings-mode-button,
+:root[data-visual-shell="pixel-dark"] .field-inline-button,
+:root[data-visual-shell="pixel-dark"] .action-button,
+:root[data-visual-shell="pixel-dark"] .setup-button,
+:root[data-visual-shell="pixel-dark"] .analytics-preset-button,
+:root[data-visual-shell="pixel-dark"] .analytics-order-button,
+:root[data-visual-shell="pixel-dark"] .analytics-project-filter-chip,
+:root[data-visual-shell="pixel-dark"] .analytics-refresh-button,
+:root[data-visual-shell="pixel-dark"] .record-edit-button,
+:root[data-visual-shell="pixel-dark"] .record-delete-button,
+:root[data-visual-shell="pixel-dark"] .record-reopen-button,
+:root[data-visual-shell="pixel-dark"] .task-category-crumb,
+:root[data-visual-shell="pixel-dark"] .task-category-option,
+:root[data-visual-shell="pixel-dark"] .task-project-option,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-option,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-option,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-done,
+:root[data-visual-shell="pixel-dark"] .people-catalog-composer-submit,
+:root[data-visual-shell="pixel-dark"] .people-filter-chip,
+:root[data-visual-shell="pixel-dark"] .people-action-button,
+:root[data-visual-shell="pixel-dark"] .task-project-clear-button,
+:root[data-visual-shell="pixel-dark"] .task-project-add-button,
+:root[data-visual-shell="pixel-dark"] .task-project-close-button,
+:root[data-visual-shell="pixel-dark"] .task-project-kind-button,
+:root[data-visual-shell="pixel-dark"] .task-project-filter-chip,
+:root[data-visual-shell="pixel-dark"] .task-project-catalog-card,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-button,
+:root[data-visual-shell="pixel-dark"] .settings-category-log-button,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-row-toggle,
+:root[data-visual-shell="pixel-dark"] .visual-shell-theme-card {
+  border: 2px solid var(--shell-border-strong);
+  border-radius: var(--shell-radius-md);
+  background:
+    linear-gradient(180deg, rgba(248, 237, 248, 0.14) 0 2px, transparent 2px),
+    var(--shell-surface-soft);
+  color: var(--shell-text);
+  box-shadow:
+    inset 1px 1px 0 rgba(248, 237, 248, 0.16),
+    2px 2px 0 #0b0911;
+  text-shadow: none;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease,
+    transform 80ms ease;
+}
+
+:root[data-visual-shell="pixel-dark"] .nav-button:hover,
+:root[data-visual-shell="pixel-dark"] .task-manager-mode-button:hover,
+:root[data-visual-shell="pixel-dark"] .settings-mode-button:hover,
+:root[data-visual-shell="pixel-dark"] .field-inline-button:hover,
+:root[data-visual-shell="pixel-dark"] .action-button:hover,
+:root[data-visual-shell="pixel-dark"] .analytics-preset-button:hover,
+:root[data-visual-shell="pixel-dark"] .analytics-order-button:hover,
+:root[data-visual-shell="pixel-dark"] .analytics-project-filter-chip:hover,
+:root[data-visual-shell="pixel-dark"] .analytics-refresh-button:hover,
+:root[data-visual-shell="pixel-dark"] .record-edit-button:hover,
+:root[data-visual-shell="pixel-dark"] .record-delete-button:hover,
+:root[data-visual-shell="pixel-dark"] .record-reopen-button:hover,
+:root[data-visual-shell="pixel-dark"] .task-category-trigger:hover,
+:root[data-visual-shell="pixel-dark"] .task-category-option:hover,
+:root[data-visual-shell="pixel-dark"] .task-project-trigger:hover,
+:root[data-visual-shell="pixel-dark"] .task-project-option:hover,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-trigger:hover,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-trigger:hover,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-option:hover,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-option:hover,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-done:hover,
+:root[data-visual-shell="pixel-dark"] .people-catalog-composer-submit:hover:not(:disabled),
+:root[data-visual-shell="pixel-dark"] .people-filter-chip:hover,
+:root[data-visual-shell="pixel-dark"] .people-action-button:hover,
+:root[data-visual-shell="pixel-dark"] .task-project-clear-button:hover,
+:root[data-visual-shell="pixel-dark"] .task-project-add-button:hover:not(:disabled),
+:root[data-visual-shell="pixel-dark"] .task-project-close-button:hover:not(:disabled),
+:root[data-visual-shell="pixel-dark"] .task-project-kind-button:hover,
+:root[data-visual-shell="pixel-dark"] .task-project-filter-chip:hover,
+:root[data-visual-shell="pixel-dark"] .task-project-catalog-card:hover,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-button:hover:not(:disabled),
+:root[data-visual-shell="pixel-dark"] .settings-category-log-button:hover,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-row:hover,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-row-toggle:hover,
+:root[data-visual-shell="pixel-dark"] .visual-shell-theme-card:hover {
+  transform: none;
+  border-color: var(--shell-accent-strong);
+  background:
+    linear-gradient(180deg, rgba(248, 237, 248, 0.16) 0 2px, transparent 2px),
+    #34284c;
+  box-shadow:
+    inset 1px 1px 0 rgba(248, 237, 248, 0.18),
+    2px 2px 0 rgba(101, 210, 223, 0.34);
+}
+
+:root[data-visual-shell="pixel-dark"] .nav-button:active,
+:root[data-visual-shell="pixel-dark"] .task-manager-mode-button:active,
+:root[data-visual-shell="pixel-dark"] .settings-mode-button:active,
+:root[data-visual-shell="pixel-dark"] .field-inline-button:active,
+:root[data-visual-shell="pixel-dark"] .action-button:active,
+:root[data-visual-shell="pixel-dark"] .analytics-preset-button:active,
+:root[data-visual-shell="pixel-dark"] .analytics-project-filter-chip:active,
+:root[data-visual-shell="pixel-dark"] .task-category-option:active,
+:root[data-visual-shell="pixel-dark"] .task-project-option:active,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-option:active,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-option:active,
+:root[data-visual-shell="pixel-dark"] .visual-shell-theme-card:active {
+  transform: translate(1px, 1px);
+  box-shadow: inset 1px 1px 0 rgba(11, 9, 17, 0.7);
+}
+
+:root[data-visual-shell="pixel-dark"] .nav-button.is-active,
+:root[data-visual-shell="pixel-dark"] .task-manager-mode-button.is-active,
+:root[data-visual-shell="pixel-dark"] .settings-mode-button.is-active,
+:root[data-visual-shell="pixel-dark"] .analytics-preset-button.is-active,
+:root[data-visual-shell="pixel-dark"] .analytics-order-button.is-active,
+:root[data-visual-shell="pixel-dark"] .analytics-project-filter-chip.is-active,
+:root[data-visual-shell="pixel-dark"] .people-filter-chip.is-active,
+:root[data-visual-shell="pixel-dark"] .task-project-kind-button.is-active,
+:root[data-visual-shell="pixel-dark"] .task-project-filter-chip.is-active,
+:root[data-visual-shell="pixel-dark"] .task-project-catalog-card.is-selected,
+:root[data-visual-shell="pixel-dark"] .visual-shell-theme-card.is-active {
+  border-color: var(--shell-border-strong);
+  background:
+    linear-gradient(135deg, rgba(101, 210, 223, 0.32), transparent 48%),
+    var(--shell-accent);
+  color: #151321;
+  box-shadow:
+    inset 2px 2px 0 rgba(11, 9, 17, 0.28),
+    inset -1px -1px 0 rgba(248, 237, 248, 0.32);
+}
+
+:root[data-visual-shell="pixel-dark"] button:focus-visible,
+:root[data-visual-shell="pixel-dark"] .input-field:focus,
+:root[data-visual-shell="pixel-dark"] .task-category-trigger:focus-visible,
+:root[data-visual-shell="pixel-dark"] .task-project-trigger:focus-visible,
+:root[data-visual-shell="pixel-dark"] .task-project-add-input:focus,
+:root[data-visual-shell="pixel-dark"] .task-project-close-note-input:focus,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-input:focus,
+:root[data-visual-shell="pixel-dark"] select:focus,
+:root[data-visual-shell="pixel-dark"] textarea:focus {
+  outline: 2px solid var(--shell-focus);
+  outline-offset: 2px;
+  border-color: var(--shell-border-strong);
+  box-shadow:
+    inset 1px 1px 0 rgba(11, 9, 17, 0.46),
+    0 0 0 2px rgba(101, 210, 223, 0.22);
+}
+
+:root[data-visual-shell="pixel-dark"] button:disabled,
+:root[data-visual-shell="pixel-dark"] .action-button:disabled,
+:root[data-visual-shell="pixel-dark"] .task-project-trigger:disabled,
+:root[data-visual-shell="pixel-dark"] .task-project-add-button:disabled,
+:root[data-visual-shell="pixel-dark"] .task-project-close-button:disabled,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-button:disabled {
+  background: #191624;
+  color: #7c6887;
+  border-color: #4b315f;
+  box-shadow: inset 1px 1px 0 rgba(248, 237, 248, 0.08);
+  opacity: 1;
+  transform: none;
+}
+
+:root[data-visual-shell="pixel-dark"] .task-manager-mode-strip,
+:root[data-visual-shell="pixel-dark"] .settings-mode-strip {
+  border: 2px solid var(--shell-border-strong);
+  border-radius: var(--shell-radius-xl);
+  background:
+    linear-gradient(180deg, rgba(248, 237, 248, 0.12) 0 2px, transparent 2px),
+    #191624;
+  box-shadow: var(--shell-highlight), var(--shell-shadow-soft);
+}
+
+:root[data-visual-shell="pixel-dark"] .input-field,
+:root[data-visual-shell="pixel-dark"] textarea,
+:root[data-visual-shell="pixel-dark"] select,
+:root[data-visual-shell="pixel-dark"] .task-category-trigger,
+:root[data-visual-shell="pixel-dark"] .task-project-trigger,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-trigger,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-trigger,
+:root[data-visual-shell="pixel-dark"] .task-project-add-input,
+:root[data-visual-shell="pixel-dark"] .task-project-close-note-input,
+:root[data-visual-shell="pixel-dark"] .task-project-note-textarea,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-input,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-readonly {
+  border: 2px solid var(--shell-border-strong);
+  border-radius: var(--shell-radius-md);
+  background: var(--shell-surface-muted);
+  color: var(--shell-text);
+  box-shadow: inset 2px 2px 0 rgba(11, 9, 17, 0.72);
+}
+
+:root[data-visual-shell="pixel-dark"] .input-field::placeholder,
+:root[data-visual-shell="pixel-dark"] textarea::placeholder,
+:root[data-visual-shell="pixel-dark"] .task-project-add-input::placeholder {
+  color: #8f7a9b;
+}
+
+:root[data-visual-shell="pixel-dark"] .input-field:invalid,
+:root[data-visual-shell="pixel-dark"] textarea:invalid,
+:root[data-visual-shell="pixel-dark"] select:invalid {
+  border-color: var(--shell-danger);
+}
+
+:root[data-visual-shell="pixel-dark"] .section-label,
+:root[data-visual-shell="pixel-dark"] .eyebrow,
+:root[data-visual-shell="pixel-dark"] .analytics-preset-title,
+:root[data-visual-shell="pixel-dark"] .analytics-total-label,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-field span,
+:root[data-visual-shell="pixel-dark"] .task-project-catalog-panel .section-label,
+:root[data-visual-shell="pixel-dark"] .task-project-detail-panel .section-label {
+  color: var(--shell-accent-strong);
+  font-family: var(--shell-font-mono);
+  letter-spacing: 0.08em;
+}
+
+:root[data-visual-shell="pixel-dark"] .lead,
+:root[data-visual-shell="pixel-dark"] .panel-text,
+:root[data-visual-shell="pixel-dark"] .field-note,
+:root[data-visual-shell="pixel-dark"] .task-category-status,
+:root[data-visual-shell="pixel-dark"] .task-project-status,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-status,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-status,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-option-meta,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-summary,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-trigger-label.is-placeholder,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-trigger-label.is-placeholder,
+:root[data-visual-shell="pixel-dark"] .task-project-catalog-status,
+:root[data-visual-shell="pixel-dark"] .task-project-catalog-meta,
+:root[data-visual-shell="pixel-dark"] .task-project-detail-card span,
+:root[data-visual-shell="pixel-dark"] .project-category-system-card .panel-text,
+:root[data-visual-shell="pixel-dark"] .analytics-total-meta,
+:root[data-visual-shell="pixel-dark"] .analytics-category-meta,
+:root[data-visual-shell="pixel-dark"] .analytics-project-summary-meta,
+:root[data-visual-shell="pixel-dark"] .analytics-empty-state,
+:root[data-visual-shell="pixel-dark"] .visual-shell-theme-main small,
+:root[data-visual-shell="pixel-dark"] .visual-shell-settings-status {
+  color: var(--shell-text-muted);
+}
+
+:root[data-visual-shell="pixel-dark"] h1,
+:root[data-visual-shell="pixel-dark"] h2,
+:root[data-visual-shell="pixel-dark"] .task-feedback-title,
+:root[data-visual-shell="pixel-dark"] .task-summary-row dd,
+:root[data-visual-shell="pixel-dark"] .task-category-option-title,
+:root[data-visual-shell="pixel-dark"] .task-project-option-title,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-option-title,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-option-title,
+:root[data-visual-shell="pixel-dark"] .task-project-catalog-title,
+:root[data-visual-shell="pixel-dark"] .task-project-detail-card strong,
+:root[data-visual-shell="pixel-dark"] .analytics-block-header h2,
+:root[data-visual-shell="pixel-dark"] .analytics-category-label,
+:root[data-visual-shell="pixel-dark"] .analytics-total-value,
+:root[data-visual-shell="pixel-dark"] .analytics-project-summary-title,
+:root[data-visual-shell="pixel-dark"] .analytics-inline-note p,
+:root[data-visual-shell="pixel-dark"] .analytics-record-title,
+:root[data-visual-shell="pixel-dark"] .analytics-record-value,
+:root[data-visual-shell="pixel-dark"] .storage-task-title,
+:root[data-visual-shell="pixel-dark"] .task-latest-title,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-row-title {
+  color: var(--shell-text);
+}
+
+:root[data-visual-shell="pixel-dark"] .stat-pill,
+:root[data-visual-shell="pixel-dark"] .task-latest-chip,
+:root[data-visual-shell="pixel-dark"] .storage-task-chip,
+:root[data-visual-shell="pixel-dark"] .analytics-record-tag,
+:root[data-visual-shell="pixel-dark"] .task-project-kind-badge,
+:root[data-visual-shell="pixel-dark"] .visual-shell-theme-state {
+  border: 1px solid var(--shell-border-strong);
+  border-radius: var(--shell-radius-pill);
+  background: #191624;
+  color: var(--shell-accent-strong);
+  box-shadow: inset 1px 1px 0 rgba(248, 237, 248, 0.12);
+}
+
+:root[data-visual-shell="pixel-dark"] .action-button,
+:root[data-visual-shell="pixel-dark"] .task-project-add-button,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-button.is-primary {
+  background:
+    linear-gradient(135deg, var(--shell-accent), #d86ba9 52%, var(--shell-accent-strong));
+  color: #151321;
+}
+
+:root[data-visual-shell="pixel-dark"] .task-project-detail-panel .action-button,
+:root[data-visual-shell="pixel-dark"] .settings-category-log-button.is-primary {
+  border: 2px solid var(--shell-border-strong);
+  background:
+    linear-gradient(135deg, var(--shell-accent), #d86ba9 52%, var(--shell-accent-strong));
+  color: #151321;
+  box-shadow:
+    inset 1px 1px 0 rgba(248, 237, 248, 0.2),
+    2px 2px 0 #0b0911;
+}
+
+:root[data-visual-shell="pixel-dark"] .record-delete-button,
+:root[data-visual-shell="pixel-dark"] .task-project-close-button,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-button.is-danger {
+  background: rgba(228, 99, 136, 0.14);
+  color: #ff99b5;
+  border-color: var(--shell-danger);
+}
+
+:root[data-visual-shell="pixel-dark"] .task-project-detail-panel .record-delete-button,
+:root[data-visual-shell="pixel-dark"] .record-delete-button.is-danger-armed {
+  border-color: var(--shell-danger);
+  background: rgba(228, 99, 136, 0.14);
+  color: #ff99b5;
+  box-shadow:
+    inset 1px 1px 0 rgba(248, 237, 248, 0.12),
+    2px 2px 0 rgba(228, 99, 136, 0.26);
+}
+
+:root[data-visual-shell="pixel-dark"] .task-project-detail-panel .analytics-refresh-button,
+:root[data-visual-shell="pixel-dark"] .task-project-detail-panel .record-reopen-button {
+  border-color: var(--shell-border-strong);
+  background: #191624;
+  color: var(--shell-accent-strong);
+  box-shadow:
+    inset 1px 1px 0 rgba(248, 237, 248, 0.12),
+    2px 2px 0 #0b0911;
+}
+
+:root[data-visual-shell="pixel-dark"] .task-feedback,
+:root[data-visual-shell="pixel-dark"] .response,
+:root[data-visual-shell="pixel-dark"] .task-summary-row,
+:root[data-visual-shell="pixel-dark"] .project-completion-toggle,
+:root[data-visual-shell="pixel-dark"] .analytics-date-field,
+:root[data-visual-shell="pixel-dark"] .analytics-preset-block,
+:root[data-visual-shell="pixel-dark"] .analytics-record-meta,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-status,
+:root[data-visual-shell="pixel-dark"] .settings-category-log-status,
+:root[data-visual-shell="pixel-dark"] .settings-category-log-empty,
+:root[data-visual-shell="pixel-dark"] .settings-category-log-line,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-empty,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-row,
+:root[data-visual-shell="pixel-dark"] .task-category-panel,
+:root[data-visual-shell="pixel-dark"] .task-project-panel,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-panel,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-panel,
+:root[data-visual-shell="pixel-dark"] .task-project-close-prompt,
+:root[data-visual-shell="pixel-dark"] .task-project-close-note-prompt {
+  border: 2px solid var(--shell-border-strong);
+  border-radius: var(--shell-radius-lg);
+  background: var(--shell-surface-soft);
+  color: var(--shell-text);
+  box-shadow: var(--shell-highlight), var(--shell-shadow-soft);
+}
+
+:root[data-visual-shell="pixel-dark"] .task-feedback.is-success,
+:root[data-visual-shell="pixel-dark"] .analytics-record-tag.is-active,
+:root[data-visual-shell="pixel-dark"] .storage-task-chip.is-closing,
+:root[data-visual-shell="pixel-dark"] .task-latest-chip.is-closing {
+  background: rgba(101, 197, 138, 0.16);
+  color: #a8f0c3;
+  border-color: var(--shell-success);
+}
+
+:root[data-visual-shell="pixel-dark"] .task-feedback.is-error,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-status.is-error,
+:root[data-visual-shell="pixel-dark"] .task-category-status.is-error,
+:root[data-visual-shell="pixel-dark"] .task-project-status.is-error,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-status.is-error,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-status.is-error,
+:root[data-visual-shell="pixel-dark"] .task-record-editor-error,
+:root[data-visual-shell="pixel-dark"] .task-project-catalog-status.is-error {
+  background: rgba(228, 99, 136, 0.14);
+  color: #ff99b5;
+}
+
+:root[data-visual-shell="pixel-dark"] .analytics-category-project,
+:root[data-visual-shell="pixel-dark"] .analytics-project-category-row,
+:root[data-visual-shell="pixel-dark"] .analytics-inline-note,
+:root[data-visual-shell="pixel-dark"] .analytics-day-card,
+:root[data-visual-shell="pixel-dark"] .analytics-day-slice-row,
+:root[data-visual-shell="pixel-dark"] .task-project-catalog-card,
+:root[data-visual-shell="pixel-dark"] .task-project-detail-card {
+  border: 2px solid var(--shell-border-mid);
+  border-radius: var(--shell-radius-md);
+  background: var(--shell-surface);
+  color: var(--shell-text);
+  box-shadow: inset 1px 1px 0 rgba(248, 237, 248, 0.12);
+}
+
+:root[data-visual-shell="pixel-dark"] .analytics-chart-frame {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(157, 126, 176, 0.08) 0 1px,
+      transparent 1px 18px
+    ),
+    var(--shell-surface);
+}
+
+:root[data-visual-shell="pixel-dark"] .analytics-category-path,
+:root[data-visual-shell="pixel-dark"] .analytics-category-total,
+:root[data-visual-shell="pixel-dark"] .analytics-project-summary-total,
+:root[data-visual-shell="pixel-dark"] .analytics-day-card strong,
+:root[data-visual-shell="pixel-dark"] .analytics-day-slice-row strong,
+:root[data-visual-shell="pixel-dark"] .task-category-trigger-meta,
+:root[data-visual-shell="pixel-dark"] .task-project-trigger-meta,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-trigger-meta,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-trigger-meta,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-row-toggle {
+  color: var(--shell-accent-strong);
+}
+
+:root[data-visual-shell="pixel-dark"] .analytics-inline-note-meta,
+:root[data-visual-shell="pixel-dark"] .analytics-day-card span,
+:root[data-visual-shell="pixel-dark"] .analytics-day-card small,
+:root[data-visual-shell="pixel-dark"] .analytics-day-detail-meta,
+:root[data-visual-shell="pixel-dark"] .analytics-day-slice-row small,
+:root[data-visual-shell="pixel-dark"] .analytics-project-category-row span:last-child,
+:root[data-visual-shell="pixel-dark"] .storage-task-note,
+:root[data-visual-shell="pixel-dark"] .task-latest-note,
+:root[data-visual-shell="pixel-dark"] .task-record-editor-note,
+:root[data-visual-shell="pixel-dark"] .settings-category-editor-row-meta {
+  color: var(--shell-text-muted);
+}
+
+:root[data-visual-shell="pixel-dark"] .analytics-collapse-button {
+  border: 2px solid var(--shell-border-strong);
+  border-radius: var(--shell-radius-md);
+  background: #191624;
+  color: var(--shell-accent-strong);
+  box-shadow:
+    inset 1px 1px 0 rgba(248, 237, 248, 0.12),
+    2px 2px 0 #0b0911;
+}
+
+:root[data-visual-shell="pixel-dark"] .analytics-collapse-button:hover,
+:root[data-visual-shell="pixel-dark"] .analytics-collapse-button.is-collapsed {
+  background: #4b315f;
+  border-color: var(--shell-accent);
+}
+
+:root[data-visual-shell="pixel-dark"] .analytics-total-trend-value,
+:root[data-visual-shell="pixel-dark"] .analytics-total-trend-label {
+  color: var(--shell-text);
+}
+
+:root[data-visual-shell="pixel-dark"] .analytics-total-trend-track {
+  border: 1px solid rgba(157, 126, 176, 0.34);
+  border-radius: var(--shell-radius-md);
+  background: #191624;
+}
+
+:root[data-visual-shell="pixel-dark"] .analytics-total-trend-bar {
+  border-color: var(--shell-border-strong);
+  border-radius: var(--shell-radius-sm) var(--shell-radius-sm) 0 0;
+  background: rgba(101, 210, 223, 0.48);
+}
+
+:root[data-visual-shell="pixel-dark"] .analytics-total-trend-bar.is-current {
+  border-color: var(--shell-border-strong);
+  background: var(--shell-accent);
+}
+
+:root[data-visual-shell="pixel-dark"] .project-completion-toggle input {
+  accent-color: var(--shell-accent);
+}
+
+:root[data-visual-shell="pixel-dark"] .task-project-catalog-panel .input-field,
+:root[data-visual-shell="pixel-dark"] .task-project-detail-panel .input-field,
+:root[data-visual-shell="pixel-dark"] .task-project-note-textarea {
+  border-color: var(--shell-border-strong);
+  background: var(--shell-surface-muted);
+  color: var(--shell-text);
+}
+
+/* People/interaction picker check circles and selected options follow the
+   same pixel treatment as the category/project picker options. */
+:root[data-visual-shell="pixel-dark"] .task-people-picker-check,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-check {
+  border: 2px solid var(--shell-border-strong);
+  background: var(--shell-surface-soft);
+  color: var(--shell-text);
+}
+
+:root[data-visual-shell="pixel-dark"] .task-people-picker-check.is-checked,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-check.is-checked {
+  border-color: var(--shell-border-strong);
+  background: linear-gradient(135deg, var(--shell-accent), var(--shell-accent-strong));
+  color: #151321;
+}
+
+:root[data-visual-shell="pixel-dark"] .task-category-option.is-selected,
+:root[data-visual-shell="pixel-dark"] .task-project-option-row.is-selected .task-project-option,
+:root[data-visual-shell="pixel-dark"] .task-people-picker-option.is-selected,
+:root[data-visual-shell="pixel-dark"] .task-interaction-picker-option.is-selected {
+  border-color: var(--shell-accent);
+}
+
+@media (max-width: 720px) {
+  :root[data-visual-shell="pixel-dark"] .panel-copy,
+  :root[data-visual-shell="pixel-dark"] .analytics-block-header {
+    margin-inline: calc(clamp(18px, 2vw, 24px) * -1);
+  }
+}

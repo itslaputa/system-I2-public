@@ -1,0 +1,97 @@
+:root {
+  color-scheme: dark;
+  --shell-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --shell-font-size: 14px;
+  --shell-page-background: #0a0a0e;
+  --shell-surface: #121219;
+  --shell-surface-soft: #171720;
+  --shell-surface-muted: #202033;
+  --shell-surface-dark: #101016;
+  --shell-text: #f2f0ea;
+  --shell-text-muted: #aba9bb;
+  --shell-text-soft: #aba9bb;
+  --shell-text-inverted: #fff;
+  --shell-accent: #4c5bdb;
+  --shell-accent-strong: #a5adff;
+  --shell-focus: #a5adff;
+  --shell-success: #b2c4ff;
+  --shell-danger: #ffaaa9;
+  --shell-border-soft: #282834;
+  --shell-border-mid: #373748;
+  --shell-border-strong: #606078;
+  --shell-shadow-soft: none;
+  --shell-shadow-strong: none;
+  --shell-highlight: none;
+  --shell-radius-xs: 3px;
+  --shell-radius-sm: 5px;
+  --shell-radius-md: 7px;
+  --shell-radius-lg: 8px;
+  --shell-radius-xl: 8px;
+  --shell-radius-nav: 7px;
+  --shell-radius-pill: 5px;
+  --shell-chart-label: #aba9bb;
+  --shell-chart-label-strong: #f2f0ea;
+  --shell-chart-grid: #252532;
+  --shell-chart-primary: #a5adff;
+  --shell-chart-primary-fill: #757fff22;
+  --shell-chart-primary-bar: #7e8bff;
+  --shell-chart-trend-fill: #757fff30;
+  --shell-chart-current-point: #f2f0ea;
+  --shell-chart-current-point-border: #757fff;
+  --shell-width: 1160px;
+  --header-padding-x: clamp(14px, 3.2vw, 32px);
+  --shell-font-mono: "SFMono-Regular", Menlo, monospace;
+  --shell-line-height: 1.45;
+  --shell-font-weight: 400;
+  --shell-warm: #e6b49b;
+  --shell-backdrop-image: none;
+  --shell-backdrop-size: cover;
+  --shell-backdrop-position: center;
+  --shell-backdrop-repeat: no-repeat;
+  --shell-backdrop-opacity: 0;
+  --shell-backdrop-filter: none;
+  --shell-backdrop-overlay: transparent;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  color: var(--shell-text);
+  background: var(--shell-page-background);
+  font-family: var(--shell-font-sans);
+  font-size: var(--shell-font-size);
+  line-height: var(--shell-line-height);
+  font-weight: var(--shell-font-weight);
+}
+
+.visual-shell-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--shell-backdrop-overlay), var(--shell-backdrop-overlay)),
+    var(--shell-backdrop-image);
+  background-position: var(--shell-backdrop-position);
+  background-repeat: var(--shell-backdrop-repeat);
+  background-size: var(--shell-backdrop-size);
+  opacity: var(--shell-backdrop-opacity);
+  filter: var(--shell-backdrop-filter);
+}
+
+.visual-shell-backdrop-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--shell-backdrop-position);
+}
+
+.visual-shell-backdrop + .app-shell,
+.visual-shell-backdrop + .setup-shell,
+.app-shell,
+.setup-shell {
+  position: relative;
+  z-index: 1;
+}

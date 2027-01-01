@@ -1,0 +1,13 @@
+{
+  "productName": "System-I2 Public Dev",
+  "identifier": "com.systemi2.public.dev",
+  "app": {
+    "windows": [
+      {
+        "title": "System-I2 Public Dev",
+        "width": 800,
+        "height": 600
+      }
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+/* People + interaction pickers. Shared dropdown language:
+   trigger radius  --shell-radius-sm, panel radius --shell-radius-lg,
+   option radius   --shell-radius-sm, pill buttons --shell-radius-pill.
+   Every color comes from theme tokens so all shells (system, obsidian,
+   pixel-*, custom token themes) render the pickers natively in light/dark. */
+
+.task-people-picker,
+.task-interaction-picker {
+  display: grid;
+  gap: 12px;
+}
+
+.task-people-picker-trigger,
+.task-interaction-picker-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--shell-border-mid, rgba(17, 17, 24, 0.12));
+  border-radius: var(--shell-radius-sm, 16px);
+  background: var(--shell-surface, var(--shell-surface-soft));
+  color: var(--shell-text, var(--shell-surface-dark));
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.task-people-picker-trigger:hover,
+.task-interaction-picker-trigger:hover {
+  transform: translateY(-1px);
+}
+
+.task-people-picker-trigger:disabled,
+.task-interaction-picker-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+  transform: none;
+}
+
+.task-people-picker-trigger:focus-visible,
+.task-interaction-picker-trigger:focus-visible {
+  outline: none;
+  border-color: var(--shell-focus, var(--shell-accent));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--shell-focus, var(--shell-accent)) 14%, transparent);
+}
+
+.task-people-picker-trigger-label,
+.task-interaction-picker-trigger-label {
+  text-align: left;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-people-picker-trigger-label.is-placeholder,
+.task-interaction-picker-trigger-label.is-placeholder {
+  color: var(--shell-text-muted, var(--shell-accent));
+  font-weight: 500;
+}
+
+.task-people-picker-trigger-meta,
+.task-interaction-picker-trigger-meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--shell-accent-strong);
+  white-space: nowrap;
+}
+
+.task-people-picker-panel,
+.task-interaction-picker-panel {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--shell-border-soft, rgba(17, 17, 24, 0.08));
+  border-radius: var(--shell-radius-lg, 22px);
+  background: var(--shell-surface, var(--shell-surface-soft));
+  box-shadow: var(--surface-highlight), var(--surface-shadow-soft);
+}
+
+.task-people-picker-status,
+.task-interaction-picker-status {
+  margin: 0;
+  color: var(--shell-text-muted, var(--shell-accent));
+}
+
+.task-people-picker-status.is-error,
+.task-interaction-picker-status.is-error {
+  color: var(--shell-danger, #a13d3d);
+}
+
+.task-people-picker-options,
+.task-interaction-picker-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.task-people-picker-option,
+.task-interaction-picker-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--shell-border-soft, rgba(17, 17, 24, 0.08));
+  border-radius: var(--shell-radius-sm, 16px);
+  background: var(--shell-surface-soft);
+  color: var(--shell-text, var(--shell-surface-dark));
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.task-people-picker-option:hover,
+.task-interaction-picker-option:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--shell-accent) 24%, transparent);
+  box-shadow: var(--surface-highlight), var(--surface-shadow-soft);
+}
+
+.task-people-picker-option.is-selected,
+.task-interaction-picker-option.is-selected {
+  border-color: var(--shell-accent);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--shell-accent) 12%, transparent);
+}
+
+.task-people-picker-check,
+.task-interaction-picker-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid var(--shell-border-strong, rgba(17, 17, 24, 0.24));
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--shell-text-inverted, var(--shell-text));
+}
+
+.task-people-picker-check.is-checked,
+.task-interaction-picker-check.is-checked {
+  border-color: transparent;
+  background: linear-gradient(
+    135deg,
+    var(--shell-accent),
+    var(--shell-accent-strong, var(--shell-accent))
+  );
+}
+
+.task-people-picker-option-title,
+.task-interaction-picker-option-title {
+  flex: 1;
+  font-weight: 700;
+  color: var(--shell-text, var(--shell-surface-dark));
+}
+
+.task-people-picker-option-meta {
+  font-size: 0.82rem;
+  color: var(--shell-text-muted, var(--shell-accent));
+  white-space: nowrap;
+  text-align: right;
+}
+
+.task-people-picker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.task-people-picker-summary {
+  font-size: 0.86rem;
+  color: var(--shell-text-muted, var(--shell-accent));
+}
+
+.task-people-picker-done {
+  border: none;
+  border-radius: var(--shell-radius-pill, 999px);
+  padding: 0.45rem 0.9rem;
+  background: color-mix(in srgb, var(--shell-accent) 10%, transparent);
+  color: var(--shell-accent-strong);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* The default shell keeps --shell-accent dark in dark mode, so accent-only
+   text switches to the theme's bright focus token for contrast. Themes that
+   already define a bright accent (obsidian, pixel-*) are unaffected because
+   their --shell-focus matches the accent family. */
+@media (prefers-color-scheme: dark) {
+  .task-people-picker-trigger-meta,
+  .task-interaction-picker-trigger-meta,
+  .task-people-picker-done {
+    color: var(--shell-focus, var(--shell-accent-strong));
+  }
+}

@@ -1,0 +1,34 @@
+.mcp-settings {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  max-width: 780px;
+  align-content: start;
+}
+.mcp-settings :is(p, h2) { margin: 0; overflow-wrap: anywhere; }
+.mcp-settings h2 { font-size: 18px; }
+.mcp-settings p, .mcp-settings [role="status"] {
+  color: var(--shell-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.mcp-settings-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.mcp-settings-row select.input-field { width: auto; }
+.mcp-settings textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 190px;
+  padding: 12px;
+  resize: vertical;
+  background: var(--shell-surface-soft);
+  border: 1px solid var(--shell-border-mid);
+  border-radius: var(--shell-radius-sm);
+  color: var(--shell-text);
+  font: 12px/1.45 ui-monospace, monospace;
+}

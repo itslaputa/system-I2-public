@@ -1,0 +1,177 @@
+/* Category picker. Shares the dropdown language defined in peoplePicker.css:
+   trigger radius  --shell-radius-sm, panel radius --shell-radius-lg,
+   option radius   --shell-radius-sm, pill buttons --shell-radius-pill.
+   Every color comes from theme tokens so all shells render it natively. */
+
+.task-category-field {
+  display: grid;
+  gap: 12px;
+}
+
+.task-category-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--shell-border-mid, rgba(17, 17, 24, 0.12));
+  border-radius: var(--shell-radius-sm, 16px);
+  background: var(--shell-surface, var(--shell-surface-soft));
+  color: var(--shell-text, var(--shell-surface-dark));
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.task-category-trigger:hover {
+  transform: translateY(-1px);
+}
+
+.task-category-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+  transform: none;
+}
+
+.task-category-trigger:focus-visible {
+  outline: none;
+  border-color: var(--shell-focus, var(--shell-accent));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--shell-focus, var(--shell-accent)) 14%, transparent);
+}
+
+.task-category-trigger-label {
+  text-align: left;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-category-trigger-label.is-placeholder {
+  color: var(--shell-text-muted, var(--shell-accent));
+  font-weight: 500;
+}
+
+.task-category-trigger-meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--shell-accent-strong);
+  white-space: nowrap;
+}
+
+.task-category-panel {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--shell-border-soft, rgba(17, 17, 24, 0.08));
+  border-radius: var(--shell-radius-lg, 22px);
+  background: var(--shell-surface, var(--shell-surface-soft));
+  box-shadow: var(--surface-highlight), var(--surface-shadow-soft);
+}
+
+.task-category-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-category-crumb {
+  border: none;
+  border-radius: var(--shell-radius-pill, 999px);
+  padding: 0.45rem 0.9rem;
+  background: color-mix(in srgb, var(--shell-accent) 10%, transparent);
+  color: var(--shell-accent-strong);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.task-category-status {
+  margin: 0;
+  color: var(--shell-text-muted, var(--shell-accent));
+}
+
+.task-category-status.is-error {
+  color: var(--shell-danger, #a13d3d);
+}
+
+.task-category-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.task-category-option {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--shell-border-soft, rgba(17, 17, 24, 0.08));
+  border-radius: var(--shell-radius-sm, 16px);
+  background: var(--shell-surface-soft);
+  color: var(--shell-text, var(--shell-surface-dark));
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.task-category-option:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--shell-accent) 24%, transparent);
+  box-shadow: var(--surface-highlight), var(--surface-shadow-soft);
+}
+
+.task-category-option.is-selected {
+  border-color: var(--shell-accent);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--shell-accent) 12%, transparent);
+}
+
+.task-category-option-title {
+  flex: 1 1 10ch;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-weight: 700;
+  color: var(--shell-text, var(--shell-surface-dark));
+}
+
+.task-category-option-meta {
+  font-size: 0.82rem;
+  color: var(--shell-text-muted, var(--shell-accent));
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .task-category-option {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .task-category-option-meta {
+    max-width: none;
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+/* The default shell keeps --shell-accent dark in dark mode, so accent-only
+   text switches to the theme's bright focus token for contrast. */
+@media (prefers-color-scheme: dark) {
+  .task-category-trigger-meta,
+  .task-category-crumb {
+    color: var(--shell-focus, var(--shell-accent-strong));
+  }
+}

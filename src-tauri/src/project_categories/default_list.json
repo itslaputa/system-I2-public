@@ -1,0 +1,29 @@
+[
+  {
+    "id": "book",
+    "label": "Книга",
+    "order": 0
+  },
+  {
+    "id": "film",
+    "label": "Фильм",
+    "order": 1
+  },
+  {
+    "id": "video",
+    "label": "Видео",
+    "order": 2,
+    "actions": [
+      {"id": "video-preparation", "label": "Подготовка"},
+      {"id": "video-shooting", "label": "Съёмка"},
+      {"id": "video-voiceover", "label": "Озвучка"},
+      {"id": "video-editing", "label": "Монтаж"},
+      {"id": "video-publishing", "label": "Публикация"}
+    ]
+  },
+  {
+    "id": "course",
+    "label": "Курс",
+    "order": 3
+  }
+]
