@@ -258,6 +258,7 @@ mod tests {
         crate::test_support::cleanup_file(&config);
     }
 
+    #[cfg(unix)]
     #[test]
     fn rejects_protected_symlink_and_absent_database_without_creating_files() {
         use std::os::unix::fs::symlink;

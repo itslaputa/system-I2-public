@@ -1,6 +1,7 @@
 [package]
 name = "system-i2"
-version = "1.7.1"
+version = "1.7.2"
+authors = ["System-I2 contributors"]
 description = "System-I2 local time journal"
 license = "MIT"
 edition = "2021"

@@ -16,7 +16,9 @@ export default function McpSettings() {
     } catch {
       field.focus();
       field.select();
-      setNotice("Нажмите ⌘C, чтобы скопировать");
+      setNotice(navigator.platform.startsWith("Mac")
+        ? "Нажмите ⌘C, чтобы скопировать"
+        : "Нажмите Ctrl+C, чтобы скопировать");
     }
   }
 
