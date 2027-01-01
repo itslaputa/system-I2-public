@@ -1,4 +1,7 @@
-.app-shell { background: var(--shell-page-background); }
+.app-shell {
+  background: var(--shell-page-background);
+  --shell-width: 100%;
+}
 
 .app-shell .app-header {
   z-index: 3;
@@ -71,6 +74,8 @@
 .app-header .nav-button.is-active { border-bottom-color: var(--shell-accent-strong); }
 
 .app-shell .app-main {
+  display: flex;
+  flex-direction: column;
   padding: 16px clamp(12px, 3.2vw, 28px) 24px;
   scrollbar-width: thin;
 }
@@ -182,12 +187,42 @@
   outline-offset: 2px;
 }
 
+/* Let short pages fill the scrollport without compressing long lists or forms.
+   The journal stays mounted (hidden) while other tabs are visible. */
+.app-main > .content-page,
+.task-workspace:not([hidden]),
+.task-workspace > .task-page,
 .journal-page {
-  display: grid;
-  gap: 16px;
-  width: min(100%, 880px);
-  margin: 0 auto;
+  flex: 1 0 auto;
+  min-width: 0;
+  width: 100%;
 }
+.task-workspace:not([hidden]),
+.task-workspace > .task-page,
+.journal-page {
+  display: flex;
+  flex-direction: column;
+}
+.journal-page { gap: clamp(14px, 2.5vh, 24px); }
+.journal-page > * { flex-shrink: 0; }
+.journal-page > .journal-day {
+  flex: 1 0 auto;
+  padding: clamp(10px, 1.6vh, 18px) 16px;
+  background: var(--shell-surface);
+  border: 1px solid var(--shell-border-soft);
+  border-radius: var(--shell-radius-md);
+}
+.journal-page .journal-record { min-height: clamp(45px, 6.4vh, 64px); }
+.journal-page .journal-records > li:last-child { border-bottom: 0; }
+.journal-page .journal-empty { text-align: center; padding: 18px 0; }
+.journal-page :is(.task-category-trigger, .task-project-trigger, .goal-picker-trigger) {
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: var(--shell-radius-sm);
+  border-color: var(--shell-border-mid);
+  background: var(--shell-surface-soft);
+}
+.journal-page .goal-picker-placeholder { font-size: inherit; }
 
 .journal-projects { display: grid; gap: 12px; }
 
@@ -226,7 +261,7 @@
 
 .journal-category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 185px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
   align-items: start;
   gap: 11px;
 }
@@ -261,7 +296,7 @@
   color: var(--shell-success);
 }
 .journal-feedback.is-error { border-left-color: var(--shell-danger); color: var(--shell-danger); }
-.journal-dependent-field, .journal-feedback { animation: journal-appear 150ms ease-out both; }
+.journal-feedback { animation: journal-appear 150ms ease-out both; }
 @keyframes journal-appear {
   from { opacity: .3; transform: translateY(3px); }
   to { opacity: 1; transform: translateY(0); }
@@ -294,8 +329,14 @@
 .journal-record-copy small { color: var(--shell-text-muted); }
 .journal-record-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
+@media (max-height: 650px) {
+  .app-shell .app-main { padding-block: 10px 12px; }
+  .journal-page { gap: 12px; }
+}
+
 @media (max-width: 650px) {
   .app-shell .app-header { gap: 0 14px; }
+  .app-header .nav-button { min-height: 38px; }
   .journal-entry-grid { grid-template-columns: minmax(120px, .7fr) minmax(0, 1.5fr) auto; gap: 8px; }
 }
 
@@ -441,7 +482,7 @@
 }
 
 .app-shell .analytics-stack > .analytics-hero-panel { gap: 10px; }
-.app-shell .analytics-overview .analytics-chart-frame { height: 192px; }
+.app-shell .analytics-overview .analytics-chart-frame { height: clamp(192px, 32vh, 380px); }
 
 .app-shell .task-project-catalog-panel .panel-copy {
   flex-direction: row;

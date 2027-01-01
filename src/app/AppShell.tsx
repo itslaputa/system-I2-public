@@ -22,7 +22,7 @@ function AppShell() {
           <SettingsPage />
         </Match>
       </Switch>
-      <div hidden={currentPage() !== "task-manager" && currentPage() !== "projects"}>
+      <div class="task-workspace" hidden={currentPage() !== "task-manager" && currentPage() !== "projects"}>
         <TaskManagerPage
           projects={currentPage() === "projects"}
           visible={currentPage() === "task-manager" || currentPage() === "projects"}
